@@ -35,6 +35,8 @@ for i in range (10):
     XTX_train = X_train.T @ X_train
     XTy_train = X_train.T @ y_train
 
+    train_sol = np.array([])
+
     det = np.linalg.det(XTX_train)
     if np.abs(det) < 1e-12:
         I = np.eye(XTX_train.shape[0])
@@ -42,17 +44,18 @@ for i in range (10):
     else:
         train_sol = np.linalg.solve(XTX_train, XTy_train)
 
-    r1 = X_train @ train_sol-y_train
-    mse_train = (1/X.shape[0]) * (r1.T @ r1)
+    r1 = X_train @ train_sol - y_train
+    mse_train = (1/X_train.shape[0]) * (r1.T @ r1)
 
-    r2 = X_test @ train_sol-y_test 
-    mse_test = (1/X.shape[0]) * (r2.T @ r2)
+    r2 = X_test @ train_sol - y_test 
+    mse_test = (1/X_test.shape[0]) * (r2.T @ r2)
    
     res_train = mse_train / MSE0
     res_test = mse_test / MSE0
 
     results_list1.append({
         'Iteration': i + 1,
+        'mse_train': mse_train,
         'mse_test' :mse_test,
         'res_train': res_train,
         'res_test': res_test
@@ -70,6 +73,8 @@ for i in range (10):
     XTX_train = X_train.T @ X_train 
     XTy_train = X_train.T @ y_train
 
+    train_sol = np.array([])
+
     det = np.linalg.det(XTX_train)
     if np.abs(det) < 1e-12:
         I = np.eye(XTX_train.shape[0])
@@ -77,17 +82,18 @@ for i in range (10):
     else:
         train_sol = np.linalg.solve(XTX_train, XTy_train)
 
-    r1 = X_train @ train_sol-y_train
-    mse_train = (1/X.shape[0]) * (r1.T @ r1)
+    r1 = X_train @ train_sol - y_train
+    mse_train = (1/X_train.shape[0]) * (r1.T @ r1)
 
-    r2 = X_test @ train_sol-y_test 
-    mse_test = (1/X.shape[0]) * (r2.T @ r2)
+    r2 = X_test @ train_sol - y_test 
+    mse_test = (1/X_test.shape[0]) * (r2.T @ r2)
 
     res_train = mse_train / MSE0
     res_test = mse_test / MSE0
 
     results_list2.append({
         'Iteration': i + 1,
+        'mse_train': mse_train,
         'mse_test' : mse_test,
         'res_train': res_train,
         'res_test': res_test
